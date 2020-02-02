@@ -65,6 +65,8 @@ The output will be shown in "Execute" tab of CMS in "Reports and Logs" section w
 ## What results can you expect?
 
 This extension contains a set of queries which will be run against the Schema of an application and the output will be delivered in the form of Excel Workbook.<br/>
+**Focus of this Extension is:**
+* Some Queries which help on Module Configuration and Suspicious code in dashboard
 
 <a name="Bat"></a>
 ## How to use Bat File
