@@ -51,7 +51,7 @@ https://doc.castsoftware.com/display/EXTEND/Extending+CAST+AIP
 Source preparation and analysis configuration instructions
 FP supported license key to be used.
 
-config.properties file is also available in the same folder which contains the threshold value for ModuleValidation. Please do not delete this it will impact or raise an error during snapshot.
+config.properties file is also available in the same folder which may contains the threshold value for checking the module configuration. Please do not delete this it will impact or raise an error during snapshot.
 
 <a name="Analysis"></a>
 ### Analysis processing
@@ -66,8 +66,7 @@ The output will be shown in "Execute" tab of CMS in "Reports and Logs" section w
 
 This extension contains a set of queries which will be run against the Schema of an application and the output will be delivered in the form of Excel Workbook.<br/>
 **Focus of this Extension is:**
-* Some Queries which help on Inventory Validation like AEFP/AETP ratio,Large SCC Group check,Artifact Coverage,Empty Txn Ratio,TFP to DFP Ratio,Dropped and recreated artifacts,Delta Data functions,AEFP Transaction moved to AETP,
-
+* Some Queries which checks the Module configuration
 <a name="Bat"></a>
 ## How to use Bat File
 If we forgot to use the extension during analysis/snapshot time, in that situation we can use the bat tool to get the same output.
