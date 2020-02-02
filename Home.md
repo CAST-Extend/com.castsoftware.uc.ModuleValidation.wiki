@@ -1,4 +1,4 @@
-Welcome to the com.castsoftware.uc.ModuleValidation wiki!
+Welcome to the com.castsoftware.uc.Moduleconfiguration wiki!
 
 Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. <br/>Please consider all necessary steps to validate and to test the Extension in your environment before using it in production. The extension is published under GNU LGPL v3 open source license.
 
@@ -72,7 +72,7 @@ This extension contains a set of queries which will be run against the Schema of
 ## How to use Bat File
 If we forgot to use the extension during analysis/snapshot time, in that situation we can use the bat tool to get the same output.
 Points to check before using bat tool.
-1. Bat tool will be available in the same extension which has been downloaded from the CASTEXTEND/Extension Downloader with the name of "com.castsoftware.uc.ModuleValidation".
+1. Bat tool will be available in the same extension which has been downloaded from the CASTEXTEND/Extension Downloader with the name of "com.castsoftware.uc.Moduleconfiguration".
 2. In this folder "onboarding.bat" file available. 
 3. Right click and open in notepad++.
 4. Provide the required details and then execute it.
