@@ -73,9 +73,7 @@ The extension will produce an Excel report as output. Validate that the report w
 <a name="expect"></a>
 ## What results can you expect?
 
-The output Excel consists of a summary report for below indicators and the detail reports for a few checks:
-
-The extension output is an Excel document with the following check:
+The extension output is an Excel document with the following checks:
 * **Module Name**: Provides the names of modules (Full Content or User Defined modules). This check is just for information purposes and it is not meant for any decision making.
 * **Modules Overlap**: Provides the information about the overlapped object among different user-defined modules.
   * It calculates the number of overlapping objects in different modules
