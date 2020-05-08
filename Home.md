@@ -80,7 +80,7 @@ The extension output is an Excel document with the following checks:
   * Audit result text would be 
     * FAILED if the count of overlapping objects in different modules is greater than 0
     * PASSED otherwise
-* **Suspicious code in dashboard**: Identify if there is any suspicious code (generated, third-party or copyrighted files) that has been analyzed and included in the results (visible on dashboards). This check will be failed if any suspicious code is been found else passed.
+* **Suspicious code in dashboard**: Identify if there is any suspicious code (generated, third-party or copyrighted files) that has been analyzed and included in the results (visible on dashboards).
   * It calculates the number of files found that are detected as generated, copyrighted or third-party
   * Audit result text would be 
     * FAILED if the count of this type of files is greater than 0
