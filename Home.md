@@ -22,7 +22,10 @@ Welcome to the com.castsoftware.uc.Moduleconfiguration wiki!
 
 CAST AIP is a complete solution for measuring an application. It becomes very critical to ensure that the application is configured right, and the analysis results are complete. This kit is an effort to ensure that all the configurations are done right, and the analysis results are complete. This is focused on doing the maximum checks in the minimum time as it comes up as a package of results rather than individual doing the individual checks. 
 
-The Validation Extension executes page displays the results for the application having been run automatically as part of the after_snapshot extensions. The detail of the validation check results and actions are shown and explained below. <br/>Once the validation results have been reviewed the "Delivery advice (by Consultant) can be selected "Ready for Delivery" or "Rework Required".
+This extension will be useful in all applications as it will detect and report if there are issues with module configuration, by identifying the existence of:
+
+* Overlapping objects across different modules
+* Suspicious auto-generated, copyrighted or third-party code included
 
 <a name="situation"></a>
 ##  In what situation should you install this extension?
@@ -48,7 +51,7 @@ Please see:
 * [Download an extension](https://doc.castsoftware.com/display/EXTEND/Download+an+extension)
 * [Install and extension](https://doc.castsoftware.com/display/EXTEND/Install+an+extension)
 
-The latest release status of this [extension](https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.dlmvalidation&version=latest) can be seen when downloading it from the CAST Extend server.
+The latest release status of this [extension](https://extendng.castsoftware.com/#/extension?id=com.castsoftware.uc.modulevalidation&version=latest) can be seen when downloading it from the CAST Extend server.
 
 <a name="Operation and Analysis"></a>
 ## Operation instructions
@@ -70,23 +73,19 @@ The extension will produce an Excel report as output. Validate that the report w
 <a name="expect"></a>
 ## What results can you expect?
 
-This extension contains a set of queries which will be run against the Schema of an application and the output will be delivered in the form of Excel Workbook.
-
-**Focus of this Extension is:**
-
-The output Excel consists of Summary report for below indicators and the detail reports for few checks:
+The output Excel consists of a summary report for below indicators and the detail reports for a few checks:
 
 The extension output is an Excel document with the following check:
-* **Module Name**: Provides the names of modules (Full Content or User Defined modules). This check is just for information purpose and is not meant for any decision making.
-* **Modules Overlap**: Provides the information about the overlapped object among different user defined modules. This check will be failed if one or more than one objects are overlapped in different modules else passed.
-  * Number of unreviewed dynamic links 
+* **Module Name**: Provides the names of modules (Full Content or User Defined modules). This check is just for information purposes and it is not meant for any decision making.
+* **Modules Overlap**: Provides the information about the overlapped object among different user-defined modules.
+  * It calculates the number of overlapping objects in different modules
   * Audit result text would be 
-    * FAILED if the count of unreviewed dynamic links is greater than 0
+    * FAILED if the count of overlapping objects in different modules is greater than 0
     * PASSED otherwise
-* **Suspicious code in dashboard**: Identify if there is a suspicious code (generated files, third party files etc) analyzed and available in dashboard. This check will be failed if any suspicious code is been found else passed.
-  * Number of files found
+* **Suspicious code in dashboard**: Identify if there is any suspicious code (generated, third-party or copyrighted files) that has been analyzed and included in the results (visible on dashboards). This check will be failed if any suspicious code is been found else passed.
+  * It calculates the number of files found that are detected as generated, copyrighted or third-party
   * Audit result text would be 
-    * FAILED if the count of unreviewed dynamic links is greater than 0
+    * FAILED if the count of this type of files is greater than 0
     * PASSED otherwise
 
 The excel document contains the following columns
@@ -97,6 +96,23 @@ The excel document contains the following columns
 * **Detail Report** includes the link to the detail report sheet if available.
 * **AIA Interpretations/Actions** includes some useful information about the check and recommendations on actions to follow if the check result is FAILED.
 * **Final Verdict** include the final result of the audit report based on audit results. Its value can be GO or NO GO.
+
+If any of the above checks fail, a detailed report (in a separate sheet) will be generated with the following content:
+* **Modules Overlap**: A table indicating details about modules with overlapping objects. This includes:
+  - Snapshot ID
+  - Objects: Total number of objects in the module
+  - Shared Objects: Number of objects that are overlapped
+  - Violations: Total number of violations for objects in the module
+  - Shared Violations: Number of violations for shared objects
+* **Suspicious Code**: A table indicating the full list of files that have been detected as suspicious code. This includes:
+  - Object ID
+  - Object Name
+  - Object Full Name
+  - File path
+  - Module Name
+  - Tag Name: A tag that identifies the type of suspicious code: Generated, Copyrighted or Third-Party
+
+If the audit result is FAILED, module configuration has to be reviewed and fixed, by removing overlapping or suspicious code from them. See [Modules organization](https://doc.castsoftware.com/display/DOC83/Modules+organization) documentation for more information.
 
 <a name="Bat"></a>
 ## How to execute from CLI
