@@ -148,5 +148,7 @@ None reported yet. Please report the issues to tooling team
   - Initial publication
 ### Version 1.0.1
   - Fixed the module validation
+### Version 1.0.2
+- Modified the checks
 
 
